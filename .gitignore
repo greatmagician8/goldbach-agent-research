@@ -1,0 +1,13 @@
+# Research artifacts withheld from public disclosure
+*.zip
+*.log
+*.olean
+*.ilean
+.lake/
+.goldbach-lease.json
+*.token
+*.secret
+
+# Editor/OS noise
+.DS_Store
+Thumbs.db
