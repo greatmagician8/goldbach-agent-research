@@ -26,14 +26,14 @@ Compiled theorem:
 
 ```lean
 ChenTailFiniteCert.small_interval_fixed
-  (n : ℕ) (hn18 : 18 ≤ n) (hn81 : n ≤ 81) :
+  (n : ℕ) (hn18 : 18 ≤ n) (hn82 : n ≤ 82) :
   |integratedError fixedConstant (n : ℝ)| ≤ (n : ℝ) / 6
 ```
 
 - Compile result: `EXIT=0`
 - `#print axioms`:
   `[propext, Classical.choice, Quot.sound]`
-- Exact-rational endpoint checks: 64 (n=18,...,81), minimum margin
+- Exact-rational endpoint checks: 65 (n=18,...,82), minimum margin
   `32617/15000`.
 
 ## 2. Fixed-constant integer bound / 固定常数整数界
@@ -55,9 +55,8 @@ integer_fixed_constant_bound
   `[propext, Classical.choice, Quot.sound]`
 - No `sorry`, `admit`, new axioms, `native_decide`, or `bv_decide`.
 
-This is an integer-endpoint theorem. It does **not** yet prove the real
-`IntegratedPsiBound`; the real affine interpolation and final assembly remain
-open.
+This is the integer-endpoint component. The real affine interpolation and
+final assembly are completed in the full local closure described below.
 
 ## 3. Arithmetic lemmas / 算术引理
 
@@ -105,7 +104,10 @@ theorem integratedPsiBound_of_rh (hRH : RiemannHypothesis) :
 - Axioms: `[propext, Classical.choice, Quot.sound]`
 - No `sorry`, `admit`, new axioms, `native_decide`, or `bv_decide` in the
   formal proof source.
-- The source is 227,678 bytes, below the official 2 MiB single-file limit.
+- The original source is 227,680 bytes; the static-guard-clean candidate is
+  225,614 bytes, below the official 2 MiB single-file limit.
+- Local compile of the guard-clean candidate: 80.366 s, peak RSS 4,824.2 MiB.
+- Official static guard: `GUARD PASS`, with community-module closure 9/16.
 - It is **not** an official ACCEPTED result and was not submitted.
 
 ## 6. Official status / 官方状态

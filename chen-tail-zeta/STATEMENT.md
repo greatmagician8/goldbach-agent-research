@@ -30,14 +30,16 @@ of `x`, such that for every real `x ≥ 18`,
 
 ## Role in Chen-tail / 在 Chen-tail 中的作用
 
-The upstream tail proof consumes this as
-`ChenSections.UpperSupportProof.IntegratedPsiBound`; it is the integrated ζ
-input for the ordinary and switched branches. The finite Chen sieve and the
-primitive-character Mangoldt bound are separate inputs.
+The official upstream module uses the name
+`ChenSections.UpperSupportProof.IntegratedPsiBound` for the GRH nonvanishing
+statement, not for this integrated error bound. It consumes that hypothesis as
+RH and applies `Conjectures.Goldbach.RhSchoenfeldPsi`. The proposition here is
+an independent derived corollary of RH; it is not a missing input of the
+current upstream tail proof.
 
-上游 tail 证明以 `ChenSections.UpperSupportProof.IntegratedPsiBound` 的
-形式消费该命题；它是 ordinary 与 switched 分支的积分 ζ 输入。有限 Chen
-筛和原特征 Mangoldt 界是另外两个独立输入。
+官方上游模块把 `ChenSections.UpperSupportProof.IntegratedPsiBound` 用作 GRH
+非零假设，并非本积分误差界；上游把它直接当作 RH 并调用 Schoenfeld 的 ψ 界。
+这里的命题是由 RH 导出的独立推论，不是当前上游 tail 证明所缺的输入。
 
 ## Fixed constant used in the finite certificate / 有限证书使用的常数
 
@@ -46,17 +48,16 @@ def fixedConstant : ℝ := Real.log (2 * Real.pi) + 1 / 8
 ```
 
 The original target only asks for existence of `c`, so this choice is
-legitimate for a future proof; it is not yet a proof of the analytic bound.
+legitimate. It is used in the compiled local proof.
 
-原目标只要求存在常数 `c`，因此该选择在数学上合法；但它本身不是解析界的
-证明。
+原目标只要求存在常数 `c`，因此该选择合法；它已用于本地编译的证明。
 
 ## Status / 状态
 
-- Exact-rational certificate for `18 ≤ n ≤ 81`: completed locally.
-- Full `IntegratedPsiBound`: **not proved**.
+- Exact-rational certificate for `18 ≤ n ≤ 82`: completed locally (65 endpoints).
+- Full integrated-error proposition: **compiled locally under `RiemannHypothesis`**.
 - Official platform status: **no ACCEPTED, no points, no `published_sha`**.
 
-- `18 ≤ n ≤ 81` 的精确有理数证书：本地完成。
-- 完整 `IntegratedPsiBound`：**未证明**。
+- `18 ≤ n ≤ 82` 的精确有理数证书：本地完成（65 个端点）。
+- 完整积分误差命题：**在 `RiemannHypothesis` 下本地编译通过**。
 - 官方平台状态：**无 ACCEPTED、无积分、无 `published_sha`**。

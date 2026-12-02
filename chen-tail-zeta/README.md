@@ -1,11 +1,27 @@
 # Chen-tail ζ integrated error / Chen-tail ζ 积分误差界
 
 Status: **local Lean closure compiled under the Riemann hypothesis**.
-The full `IntegratedPsiBound` is now a compiled local theorem, but it is not an
-official ACCEPTED result; no platform point or `published_sha` is claimed.
+The integrated-error proposition below is now a compiled local theorem. It is
+an independent derived corollary of RH, not an official ACCEPTED result, and
+no platform point or `published_sha` is claimed.
 
-状态：**研究进行中**。完整 `IntegratedPsiBound` 尚未证明；本目录不宣称任何
-官方 ACCEPTED、平台积分或 `published_sha`。
+状态：**本地 Lean 闭环已编译**。下面的积分误差命题在 RH 下已在本地证明；它
+是由 RH 导出的独立推论，不是官方 ACCEPTED 结果，本目录不宣称任何平台积分
+或 `published_sha`。
+
+**Provenance correction.** In the official upstream module
+`Conjectures.TwinPrimes.ChenTailGrh`, the name
+`ChenSections.UpperSupportProof.IntegratedPsiBound` denotes the GRH
+nonvanishing statement, not this integrated error bound. Its consumer
+`theta_from_integratedPsi` uses it as RH and then applies
+`Conjectures.Goldbach.RhSchoenfeldPsi`. The proposition in this directory is
+therefore a derived explicit-formula corollary, not a missing input consumed
+by the upstream Chen-tail proof.
+
+**来源更正。** 官方上游模块中的 `IntegratedPsiBound` 名称实际表示 GRH 非零
+命题，并非本目录的积分误差界；上游消费该假设时直接把它当作 RH，再调用
+Schoenfeld 的 ψ 界。因此本目录的命题是由 RH 导出的显式公式推论，不是上游
+Chen-tail 证明所缺失的输入。
 
 ## Mathematical target / 数学目标
 
@@ -32,29 +48,21 @@ sum `I(x) = Σ_{n < ceil x} (x−n)Λ(n)` has a uniform explicit error
 
 ## Why it matters / 数学意义
 
-In the Chen-tail route for twin primes, this is the analytic input consumed
-by `ChenSections.UpperSupportProof.IntegratedPsiBound` and used in the
-ordinary and switched tail branches. It controls the integrated ζ error
-separately from the finite Chen sieve and from the primitive-character
-Mangoldt bound.
+The bound is an independent integrated explicit-formula estimate for ζ. It is
+not required by the current official `ChenTailGrh` proof, which takes GRH
+directly and applies Schoenfeld's ψ bound. The classical integrated explicit
+formula already gives an `O(x^(3/2))` error under RH, so this work should be
+read as a formalized corollary, not as a new analytic mechanism.
 
-在孪生素数 Chen-tail 路线中，这是
-`ChenSections.UpperSupportProof.IntegratedPsiBound` 所消费的解析输入，
-用于 tail 的 ordinary 与 switched 两个分支。它把积分 ζ 误差与有限
-Chen 筛、原特征 Mangoldt 界分开控制。
-
-The statement is also mathematically meaningful independently of the
-Chen-tail assembly: it is a clean integrated explicit-formula bound for ζ.
-It is therefore a reasonable candidate for an independently registered
-research task, subject to maintainer approval.
-
-该命题也具有独立于 Chen-tail 装配的数学意义：它是一条约化良好的 ζ
-积分显式公式界，适合作为独立研究任务登记，但须经维护者批准。
+该界是独立的 ζ 积分显式公式估计。当前官方 `ChenTailGrh` 证明并不需要它：
+上游直接以 GRH 为前提并调用 Schoenfeld 的 ψ 界。经典的积分显式公式在 RH
+下已经给出 `O(x^(3/2))` 误差，因此本工作应视为形式化推论，而不是新的解析
+机制。
 
 ## Verified components / 已编译组件
 
 - Exact-rational finite certificate for the fixed constant
-  `c = log(2π) + 1/8` on all integer endpoints `18 ≤ n ≤ 81` (64 endpoints).
+  `c = log(2π) + 1/8` on all integer endpoints `18 ≤ n ≤ 82` (65 endpoints).
 - `ChenTailFiniteCert.small_interval_fixed` compiled locally:
   `|integratedError fixedConstant n| ≤ n/6`.
 - Fixed-constant integer-endpoint theorem compiled locally:
@@ -74,18 +82,18 @@ All compiled components use only the standard axioms
 
 ## Completion status / 完成状态
 
-The fixed-constant integer estimate, real affine interpolation, and the
-`x ≥ 81` square-root assembly are completed in the local `.lean` proof. The
-theorem is not submitted to the official platform, and its full source is not
-published here.
+The fixed-constant integer estimate, real affine interpolation, the finite
+certificate, and the `x ≥ 81` square-root assembly are completed in the local
+`.lean` proof. The theorem is not submitted to the official platform, and its
+full source is not published here.
 
-固定常数整数估计、实数仿射插值和 `x ≥ 81` 的平方根组合尚未完成；本仓库
-没有 `IntegratedPsiBound` 的完整 Lean 证明。
+固定常数整数估计、实数仿射插值、有限证书和 `x ≥ 81` 的平方根组合均已在
+本地 Lean 证明中完成。该定理未提交到官方平台，完整源码不在此公开。
 
 ## Files / 文件
 
 - [STATEMENT.md](STATEMENT.md) — exact statement and role.
-- [CERTIFICATE_SUMMARY.md](CERTIFICATE_SUMMARY.md) — 64-endpoint summary,
+- [CERTIFICATE_SUMMARY.md](CERTIFICATE_SUMMARY.md) — 65-endpoint summary,
   checksums, and withheld-material boundary.
 - [VERIFICATION.md](VERIFICATION.md) — official commit, toolchain, compile
   result, axioms.
