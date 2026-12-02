@@ -10,6 +10,7 @@
 | f8 Mertens product limit | Component | Local Lean compiled | Summary public; source pending approval |
 | f8 full `¬frozenF8` | Two Lean goals remain | Not complete | Not public |
 | f8 paper proof | Written/reviewed | Not platform-verified | Pending administrator approval |
+| Chen-tail ζ `IntegratedPsiBound` | Finite certificate and integer theorem; full real bound open | Local Lean compiled for components; standard axioms | Summary public; full source/generator/certificate package withheld |
 | Strong Goldbach Conjecture | Open | — | Not claimed |
 
 ## Explicit exclusions / 明确未宣称
@@ -23,7 +24,9 @@
 
 - Full Romanov Lean source.
 - Full f8 paper proof and Lean source.
-- Complete research ZIP and raw terminal logs.
+- Full Chen-tail ζ candidate Lean source, certificate generator, CSV
+  certificates, and complete research ZIP.
+- Raw terminal logs.
 - Credentials, tokens, and lease information.
 
 这些材料在官方管理员确认公开权限前不发布。

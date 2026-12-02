@@ -74,6 +74,28 @@ Lean 编译，正式贡献需平台权威核验。
 | f8 fixed-ratio theta bound, 22 rectangles, Mertens product limit | Local Lean components compiled | Summary public; source pending approval |
 | f8 full `¬frozenF8` | **Not complete**; two analytic Lean goals remain | Not public |
 | f8 paper proof | Written and independently reviewed, but not platform-verified | Pending administrator approval |
+| Chen-tail ζ integral error (`IntegratedPsiBound`) | Finite 64-endpoint certificate and fixed-constant integer theorem compiled locally; full real-analytic bound still open | Summary public; full source/generator/certificate package withheld |
+
+## Chen-tail ζ integral error / Chen-tail ζ 积分误差界
+
+- Research entry: [`chen-tail-zeta/`](chen-tail-zeta/)
+- Exact target: `IntegratedPsiBound` under RH, with
+  `I(x) = Σ_{n < ceil x}(x−n)Λ(n)` and error `0.047·x^(3/2)`.
+- Completed locally:
+  - exact-rational certificate for all 64 integer endpoints `18 ≤ n ≤ 81`;
+  - compiled `ChenTailFiniteCert.small_interval_fixed`;
+  - compiled fixed-constant integer theorem
+    `|integratedError fixedConstant n| ≤ 0.0465·n√n + 0.1715 + 1/(2n)`;
+  - compiled arithmetic lemmas `gamma_lt_5774`,
+    `log_four_pi_gt_25309`, `gamma_bound_for_xiConst`;
+  - compiled `support_card_le_ten` for the separate primitive-character
+    unsmoothing support count.
+- **Not complete**: the full real `IntegratedPsiBound` and its official
+  submission.
+- Official status: **no ACCEPTED, no points, no `published_sha`**.
+- This is a meaningful independent analytic input for the Chen-tail route,
+  but the full source, generator, and certificate package are withheld
+  pending maintainer advice.
 
 ## Official contribution record / 官方贡献记录
 
