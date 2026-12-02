@@ -3,15 +3,17 @@
 ## Scope / 范围
 
 - Constant: `fixedConstant = Real.log (2*Real.pi) + 1/8`.
-- Integer endpoints: `n = 18, 19, ..., 81` (64 endpoints).
+- Integer endpoints: `n = 18, 19, ..., 82` (65 endpoints: the original 64
+  GPT endpoints plus endpoint 82, added for the real interpolation boundary).
 - Claimed certified inequality:
 
 ```lean
 |integratedError fixedConstant (n : ℝ)| ≤ (n : ℝ) / 6
 ```
 
-- This is a local finite certificate component, **not** an official task
-  result and **not** a proof of the full `IntegratedPsiBound`.
+- This is a local finite certificate component; the full real closure is
+  summarized in `README.md`, but this component alone is not an official task
+  result.
 
 ## Exact-rational verification / 精确有理数验证
 
@@ -23,7 +25,7 @@ Lean candidate was then compiled in the pinned official workspace.
 The generator reported:
 
 ```text
-Exact-rational checks passed: 64 endpoints.
+Exact-rational checks passed: 65 endpoints.
 Minimum certified margin: 32617/15000.
 ```
 
@@ -41,7 +43,7 @@ These are summaries, not the certificate table.
 | 38–47 | 10 | 17677/6000 |
 | 48–57 | 10 | 65593/15000 |
 | 58–67 | 10 | 97963/15000 |
-| 68–81 | 14 | 70619/15000 |
+| 68–82 | 15 | 70619/15000 |
 
 ## Lean result / Lean 结果
 
@@ -49,7 +51,7 @@ Compiled theorem name:
 
 ```lean
 ChenTailFiniteCert.small_interval_fixed
-  (n : ℕ) (hn18 : 18 ≤ n) (hn81 : n ≤ 81) :
+  (n : ℕ) (hn18 : 18 ≤ n) (hn82 : n ≤ 82) :
   |integratedError fixedConstant (n : ℝ)| ≤ (n : ℝ) / 6
 ```
 
@@ -63,13 +65,13 @@ artifact; the files themselves are not in this repository.
 
 ```text
 ChenTailFiniteCertificate.lean
-d639a0ec0f2cf1f55b3fdd90822a8e734b366c720f6aa4079bb124c139070a09
+785df4744a3f5e6e5c4000e782ec6ece824f133f0c2fef68bdbbc6ebfd05d8a4
 
 generate_certificate.py
-b46389df1b3d4e9d9fbd1270be36b9a0557651b6cdcf591bd0fc70092444838c
+fd31262fbc695d41c0b5f5a166c0cb9dba5c8a8cdf2010ab3becbba40ee37c70
 
 endpoint_certificate.csv
-5afce2dfb2791cbe3a79664df590a10ac46bba4b921a496ad7f2b8873d77baf6
+267ebd7d2cbc09407f9e13025897221fee784b4530af7c013298f20cc1b88534
 
 log_witnesses.csv
 a25d02c7f54e9887867ad545903629b94919a84acc2da94695647fa9718847bc

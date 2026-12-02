@@ -1,7 +1,8 @@
 # Chen-tail ζ integrated error / Chen-tail ζ 积分误差界
 
-Status: **research in progress**. The full `IntegratedPsiBound` is not proved.
-No official ACCEPTED result, platform point, or `published_sha` is claimed.
+Status: **local Lean closure compiled under the Riemann hypothesis**.
+The full `IntegratedPsiBound` is now a compiled local theorem, but it is not an
+official ACCEPTED result; no platform point or `published_sha` is claimed.
 
 状态：**研究进行中**。完整 `IntegratedPsiBound` 尚未证明；本目录不宣称任何
 官方 ACCEPTED、平台积分或 `published_sha`。
@@ -59,6 +60,8 @@ research task, subject to maintainer approval.
 - Fixed-constant integer-endpoint theorem compiled locally:
   `|integratedError fixedConstant n| ≤ 0.0465 n√n + 0.1715 + 1/(2n)` for
   every `2 ≤ n`.
+- `integratedPsiBound_of_rh` compiled locally with only the standard axioms;
+  its full source is withheld from this public summary.
 - Arithmetic lemmas compiled locally:
   - `gamma_lt_5774`
   - `log_four_pi_gt_25309`
@@ -69,11 +72,12 @@ research task, subject to maintainer approval.
 All compiled components use only the standard axioms
 `propext, Classical.choice, Quot.sound`.
 
-## Not completed / 尚未完成
+## Completion status / 完成状态
 
-The fixed-constant integer analytic estimate, real affine interpolation, and
-the final `x ≥ 81` square-root assembly are not complete. There is no
-completed Lean proof of `IntegratedPsiBound` in this repository.
+The fixed-constant integer estimate, real affine interpolation, and the
+`x ≥ 81` square-root assembly are completed in the local `.lean` proof. The
+theorem is not submitted to the official platform, and its full source is not
+published here.
 
 固定常数整数估计、实数仿射插值和 `x ≥ 81` 的平方根组合尚未完成；本仓库
 没有 `IntegratedPsiBound` 的完整 Lean 证明。

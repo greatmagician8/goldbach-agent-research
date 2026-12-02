@@ -76,9 +76,10 @@ gamma_bound_for_xiConst :
 
 All report only `[propext, Classical.choice, Quot.sound]`.
 
-## 4. Unfinished target / 未完成目标
+## 4. Target status / 目标状态
 
-The full target
+The full target was subsequently compiled locally as
+`integratedPsiBound_of_rh`; it is not an official submission. Target:
 
 ```lean
 def IntegratedPsiBound : Prop :=
@@ -86,10 +87,28 @@ def IntegratedPsiBound : Prop :=
     |integratedError c x| ≤ 0.047 * x^(3/2 : ℝ)
 ```
 
-is not proved in this repository. The finite certificate and the integer
-bound are verified local components, not an official ACCEPTED submission.
+is compiled locally under `RiemannHypothesis`. The finite certificate and the
+integer bound are verified local components; this is not an official ACCEPTED
+submission.
 
-## 5. Official status / 官方状态
+## 5. Full local closure / 完整本地闭环
+
+Compiled theorem:
+
+```lean
+theorem integratedPsiBound_of_rh (hRH : RiemannHypothesis) :
+    IntegratedPsiBound
+```
+
+- Command: `lake env lean chen_tail_integrated_psi_closed.lean`
+- Result: `EXIT=0`
+- Axioms: `[propext, Classical.choice, Quot.sound]`
+- No `sorry`, `admit`, new axioms, `native_decide`, or `bv_decide` in the
+  formal proof source.
+- The source is 227,678 bytes, below the official 2 MiB single-file limit.
+- It is **not** an official ACCEPTED result and was not submitted.
+
+## 6. Official status / 官方状态
 
 No official task was claimed for these components. No official
 ACCEPTED/REJECTED verdict, platform point, or `published_sha` exists. Local
